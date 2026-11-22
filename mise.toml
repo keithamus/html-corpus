@@ -1,0 +1,27 @@
+[tools]
+node = "26"
+
+[tasks.fetch]
+description = "Download manifest pages into cache/ and lay out corpus/<tier>/ (default tiers: bench web validate vendored)"
+run = "node tools/fetch.js"
+
+[tasks.gen]
+description = "Generate deterministic stress documents into corpus/stress/"
+run = "node tools/gen.js"
+
+[tasks.fuzz]
+description = "Cut, splice and mutate validate pages from cache/ into small fuzz seeds in corpus/fuzz/"
+run = "node tools/fuzz.js"
+
+[tasks.corpus]
+description = "Build the whole corpus/ directory"
+depends = ["fetch", "gen"]
+run = [{ task = "fuzz" }]
+
+[tasks.sample]
+description = "Sample candidate pages from random Common Crawl WARC byte ranges into work/candidates.jsonl"
+run = "node tools/sample.js"
+
+[tasks.select]
+description = "Pick the bench, web and validate tiers from work/candidates.jsonl into manifest/"
+run = "node tools/select.js"

@@ -1,0 +1,23 @@
+{
+  "name": "html-corpus",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keithamus/html-corpus.git"
+  },
+  "type": "module",
+  "workspaces": [
+    "tools/*"
+  ],
+  "scripts": {
+    "fetch": "node tools/fetch.js",
+    "gen": "node tools/gen.js",
+    "corpus": "npm run fetch && npm run gen",
+    "sample": "node tools/sample.js",
+    "select": "node tools/select.js"
+  },
+  "engines": {
+    "node": "^26.0.0"
+  }
+}

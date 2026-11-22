@@ -1,0 +1,3 @@
+{"name":"speedometer-big-dom","url":"https://raw.githubusercontent.com/WebKit/Speedometer/693a8c6a91731e5d7fddc80c95b565365672cf7d/suites/todomvc/big-dom-generator/dist/index.html","sha256":"4387704b1f751df9e6e1432ca2968577475c0f0b8b1ad0b8e03a25dd5e615f12","license":"BSD-2-Clause"}
+{"name":"speedometer-editor-longtext","url":"https://raw.githubusercontent.com/WebKit/Speedometer/693a8c6a91731e5d7fddc80c95b565365672cf7d/suites/editors/assets/longtext.html","sha256":"5bebb4fbab6ede158582616c4f08d759f1aa7347eac0977c2540542a188533d8","license":"BSD-2-Clause"}
+{"name":"whatwg-html","url":"https://html.spec.whatwg.org/commit-snapshots/3941bb4c6ecc16a97b473badba6f800fd37eb277/","sha256":"911ce62e6ec379f984e87f0da08069f820e8fd746bdc666bd623c1610a22221b","license":"CC-BY-4.0"}
