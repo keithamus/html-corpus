@@ -140,7 +140,7 @@ const picks = shuffle(paths, random)
 	.map((path) => ({ path, fraction: random() }));
 const chunk = Number(options.chunk);
 const windows = `${dirname(options.out)}/windows`;
-const toolHash = sha256(Buffer.concat([await readFile(new URL(import.meta.url)), await readFile(new URL("./warc.mjs", import.meta.url))]));
+const toolHash = sha256(Buffer.concat([await readFile(new URL(import.meta.url)), await readFile(new URL("./warc.js", import.meta.url))]));
 
 async function sampleWindow(path, fraction) {
 	const saved = `${windows}/${sha256(JSON.stringify([toolHash, path, fraction, chunk]))}.json`;

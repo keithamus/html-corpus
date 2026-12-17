@@ -27,7 +27,7 @@ HTML encoding sniffing algorithm.
 Each tier in the corpus represents a useful subset of the entire corpus, and can
 be fetched individually to cater to different use cases, for example `bench` is
 a small 17 MiB susbet of `web` that can be useful to check comparative
-performance, while `validate` is the largest individual set. `./tools/gen.mjs`
+performance, while `validate` is the largest individual set. `./tools/gen.js`
 will specifically generate contrived pages - this is the `stress` set.
 
 | Tier       |  Files |    Size | For                                                           |
@@ -113,7 +113,7 @@ mise run select -- --seed 1
 
 `sample` writes `work/candidates.jsonl` and caches each body in `--cache` when
 its window is fetched. Each window's result is kept in `work/windows/`, keyed by
-the window and the source of `sample.mjs` and `warc.mjs`, so a rerun only
+the window and the source of `sample.js` and `warc.js`, so a rerun only
 downloads windows it doesn't have.
 
 ## Licence
