@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { rename, writeFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { constants, inflateRawSync } from "node:zlib";
 
@@ -146,6 +146,15 @@ export async function writeAtomic(path, body) {
 
 export function sha256(buf) {
 	return createHash("sha256").update(buf).digest("hex");
+}
+
+/** Reads a JSON Lines file into an array of parsed values. */
+export async function readJsonl(path) {
+	const text = await readFile(path, "utf8");
+	return text
+		.trim()
+		.split("\n")
+		.map((line) => JSON.parse(line));
 }
 
 /** Deterministic PRNG returning floats in [0, 1). */

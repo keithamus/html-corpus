@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { link, mkdir, readFile, rm } from "node:fs/promises";
 import { parseArgs } from "node:util";
-import { get, fetchRecordBody, sha256, pool, writeAtomic } from "./warc.js";
+import { get, fetchRecordBody, sha256, pool, readJsonl, writeAtomic } from "./warc.js";
 
 const { values: options, positionals } = parseArgs({
 	allowPositionals: true,
@@ -23,14 +23,6 @@ async function isCached(path, hash) {
 	}
 }
 
-async function readManifest(tier) {
-	const text = await readFile(`${options.manifest}/${tier}.jsonl`, "utf8");
-	return text
-		.trim()
-		.split("\n")
-		.map((line) => JSON.parse(line));
-}
-
 async function cache(entry) {
 	const path = `${options.cache}/${entry.sha256}.html`;
 	if (await isCached(path, entry.sha256)) return;
@@ -41,7 +33,7 @@ async function cache(entry) {
 }
 
 const manifests = new Map();
-for (const tier of tiers) manifests.set(tier, await readManifest(tier));
+for (const tier of tiers) manifests.set(tier, await readJsonl(`${options.manifest}/${tier}.jsonl`));
 const entries = [...new Map([...manifests.values()].flat().map((entry) => [entry.sha256, entry])).values()];
 
 await mkdir(options.cache, { recursive: true });

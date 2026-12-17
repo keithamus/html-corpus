@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
-import { mulberry32 } from "./warc.js";
+import { mulberry32, readJsonl } from "./warc.js";
 
 const { values: options } = parseArgs({
 	options: {
@@ -80,11 +80,7 @@ async function load(page) {
 	}
 }
 
-const pages = (await readFile(options.manifest, "utf8"))
-	.trim()
-	.split("\n")
-	.map((line) => JSON.parse(line))
-	.filter((page) => page.utf8);
+const pages = (await readJsonl(options.manifest)).filter((page) => page.utf8);
 
 await rm(options.out, { recursive: true, force: true });
 await mkdir(options.out, { recursive: true });

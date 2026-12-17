@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
-import { mulberry32, shuffle } from "./warc.js";
+import { mulberry32, readJsonl, shuffle } from "./warc.js";
 
 const { values: options } = parseArgs({
 	options: {
@@ -52,10 +52,7 @@ function summarise(label, pages) {
 	];
 }
 
-const candidates = (await readFile(options.candidates, "utf8"))
-	.trim()
-	.split("\n")
-	.map((line) => JSON.parse(line));
+const candidates = await readJsonl(options.candidates);
 const seen = new Set();
 const unique = candidates.filter((page) => {
 	if (seen.has(page.name) || seen.has(page.sha256)) return false;
