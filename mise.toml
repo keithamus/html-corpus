@@ -25,3 +25,7 @@ run = "node tools/sample.js"
 [tasks.select]
 description = "Pick the bench, web and validate tiers from work/candidates.jsonl into manifest/"
 run = "node tools/select.js"
+
+[tasks.pack]
+description = "Pack a tier's pages with a pages.json index into dist/html-corpus-<tier>/ and dist/html-corpus-<tier>.tar.gz (default tier: bench)"
+run = "node tools/pack.js"

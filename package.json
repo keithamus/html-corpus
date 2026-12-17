@@ -15,7 +15,8 @@
     "gen": "node tools/gen.js",
     "corpus": "npm run fetch && npm run gen",
     "sample": "node tools/sample.js",
-    "select": "node tools/select.js"
+    "select": "node tools/select.js",
+    "pack": "node tools/pack.js"
   },
   "engines": {
     "node": "^26.0.0"

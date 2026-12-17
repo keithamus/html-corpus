@@ -56,6 +56,13 @@ mode, like `</table>` or `<svg>`. The output is deterministic for a given
 Coverage minimisation needs a parser, so it belongs in the consuming project,
 e.g. `cargo fuzz cmin`.
 
+## Packing
+
+`npm run pack`/`mise run pack` packs a tier into a single `.tar.gz`, if e.g.
+`mise run fetch -- bench` was run (writing `dist/html-corpus-bench`) then `pack`
+would create `dist/html-corpus-bench.tar.gz`. It writes a tier's pages and a
+`pages.json` manifest to `dist/html-corpus-<tier>.tar.gz`.
+
 ## Sample
 
 From `CC-MAIN-2026-43`, a 1 MiB window at a random position in each of 1,000
